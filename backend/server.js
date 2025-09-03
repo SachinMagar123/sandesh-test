@@ -10,17 +10,8 @@ connectDB();
 
 app.use(express.json());
 
-const corsOptions = {
-  origin: [
-    "http://localhost:5173", // local dev
-    "https://bikesheavennfrontend.vercel.app/", // vercel
-    process.env.FRONTEND_URL,
-  ],
-  credentials: true,
-  optionsSuccessStatus: 200,
-};
-app.use(cors(corsOptions));
-app.use(express.static("public"));
+
+app.use(cors());
 
 //endpoints
 app.get("/", (req, res) => {
